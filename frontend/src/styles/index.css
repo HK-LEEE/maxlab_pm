@@ -1,0 +1,285 @@
+@import '@fontsource/inter/300.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-black;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-black text-white rounded hover:bg-gray-800 transition-colors;
+  }
+  
+  .btn-secondary {
+    @apply px-4 py-2 bg-white text-black border border-gray-200 rounded hover:bg-gray-50 transition-colors;
+  }
+  
+  .input {
+    @apply w-full px-3 py-2 border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent;
+  }
+  
+  .card {
+    @apply bg-white border border-gray-200 rounded shadow-sm;
+  }
+}
+
+/* Remove ReactFlow default node styles for GroupNode */
+.react-flow__node-group {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.react-flow__node-group.selected {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Hide scrollbar for auto-scrolling measurements */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+
+/* Enhanced animated flow effect for active connections */
+.react-flow__edge-path {
+  transition: all 0.3s ease-in-out;
+}
+
+.react-flow__edge-path.animated {
+  animation: flow 2s linear infinite;
+}
+
+@keyframes flow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 8 4;
+}
+
+/* 파티클 시스템 스타일 */
+.particle-flow-system {
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 파티클별 추가 효과 */
+.particle-flow-system circle {
+  filter: drop-shadow(0 0 3px rgba(59, 130, 246, 0.4));
+}
+
+.particle-flow-system polygon {
+  filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.4));
+}
+
+.particle-flow-system g line {
+  filter: drop-shadow(0 0 2px rgba(220, 38, 38, 0.4));
+}
+
+/* 상태 전환 애니메이션 */
+@keyframes particleAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes particleDisappear {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* 라벨 강조 효과 (경고 상태용) - 펄스 크기 1/2로 축소 */
+@keyframes labelPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: none; /* 그림자 제거 */
+  }
+  50% {
+    transform: scale(1.025); /* 1.05에서 1.025로 줄임 (1/2) */
+    box-shadow: none; /* 그림자 제거 */
+  }
+}
+
+.edgebutton-foreignobject.warning {
+  animation: labelPulse 2s ease-in-out infinite;
+}
+
+/* 라벨 텍스트 가독성 개선 */
+.edgebutton-foreignobject {
+  /* 브라우저별 호환성을 위한 backdrop-filter fallback */
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+/* 고대비 텍스트 효과 */
+@supports (text-stroke: 1px white) {
+  .edgebutton-foreignobject div {
+    -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* 대체 텍스트 외곽선 효과 */
+@supports not (text-stroke: 1px white) {
+  .edgebutton-foreignobject div {
+    text-shadow: 
+      -1px -1px 0 rgba(255, 255, 255, 0.8),
+      1px -1px 0 rgba(255, 255, 255, 0.8),
+      -1px 1px 0 rgba(255, 255, 255, 0.8),
+      1px 1px 0 rgba(255, 255, 255, 0.8),
+      0 0 4px rgba(255, 255, 255, 0.8),
+      0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Enhanced Port (Handle) Styling */
+.react-flow__handle {
+  transition: all 0.2s ease-in-out;
+  border: 2px solid transparent !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  border-radius: 50% !important;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4), 0 0 8px rgba(59, 130, 246, 0.3);
+  background-color: #3b82f6 !important;
+  border: 2px solid #ffffff !important;
+}
+
+.react-flow__handle.source {
+  background-color: #10b981 !important;
+}
+
+.react-flow__handle.source:hover {
+  background-color: #059669 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4), 0 0 8px rgba(16, 185, 129, 0.3);
+}
+
+.react-flow__handle.target {
+  background-color: #f59e0b !important;
+}
+
+.react-flow__handle.target:hover {
+  background-color: #d97706 !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.4), 0 0 8px rgba(245, 158, 11, 0.3);
+}
+
+/* Connected handle styling */
+.react-flow__handle.connected {
+  background-color: #6366f1 !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+}
+
+.react-flow__handle.connected:hover {
+  background-color: #4f46e5 !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5), 0 0 10px rgba(99, 102, 241, 0.4);
+}
+
+/* Port glow animation for better visibility */
+.react-flow__handle {
+  position: relative;
+}
+
+.react-flow__handle::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: radial-gradient(circle, transparent 60%, rgba(59, 130, 246, 0.1) 100%);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none;
+}
+
+.react-flow__handle:hover::before {
+  opacity: 1;
+}
+
+/* Size-specific port styling */
+.react-flow__handle[style*="width: 8px"] {
+  width: 8px !important;
+  height: 8px !important;
+}
+
+.react-flow__handle[style*="width: 10px"] {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+.react-flow__handle[style*="width: 12px"] {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* Enhanced visibility for small ports */
+.react-flow__handle[style*="width: 8px"]:hover {
+  transform: scale(1.5);
+}
+
+.react-flow__handle[style*="width: 10px"]:hover {
+  transform: scale(1.3);
+}
+
+.react-flow__handle[style*="width: 12px"]:hover {
+  transform: scale(1.2);
+}
+
+/* Active connection state */
+.react-flow__handle.connecting {
+  background-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+  transform: scale(1.2);
+}
+
+/* Pulse animation for better UX */
+@keyframes port-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+.react-flow__handle.connecting {
+  animation: port-pulse 2s infinite;
+}
